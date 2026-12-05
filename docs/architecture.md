@@ -81,7 +81,7 @@ komponen klien → Server Action → parse input dengan Zod → hasil → revali
 
 ## 7. Env
 
-- Satu-satunya tempat membaca `process.env` adalah `src/config/env.ts` (server-only). Berkas itu belum ada; buat saat env pertama dibutuhkan.
+- Satu-satunya tempat membaca `process.env` adalah `src/config/env.ts` (server-only). Berisi satu fungsi per variabel (saat ini `getMediaBaseUrl()`); variabel baru ditambah di sana dan di `.env.example`.
 - Salin `.env.example` ke `.env.local` untuk lokal. Jangan commit `.env.local`.
 - Variabel yang direncanakan: `MEDIA_BASE_URL` (alamat publik bucket R2, lihat bagian 10). Dibaca di server dan diteruskan lewat props.
 
@@ -108,7 +108,7 @@ Konten utama adalah studi kasus fitur yang dibuat di Michan (Layanan Order Playe
 
 - Berkas video dan poster ada di bucket R2, **bukan di repo**. Jangan commit mp4 atau gambar besar ke git.
 - Akses lewat custom domain bucket (mis. `media.<domain>`), bukan `r2.dev` yang dibatasi lajunya dan tidak untuk produksi. Alamatnya disimpan di `MEDIA_BASE_URL`.
-- URL penuh dibuat satu fungsi kecil `mediaUrl(path)` di `lib/` yang menempelkan `MEDIA_BASE_URL`. Data hanya menyimpan path, jadi pindah domain cukup mengganti env.
+- URL penuh dibuat satu fungsi murni `mediaUrl(baseUrl, path)` di `lib/media.ts`. `lib/` tidak boleh mengimpor `server-only`, jadi alamat dasar dibaca di server lewat `getMediaBaseUrl()` dan diteruskan sebagai argumen atau props. Data hanya menyimpan path, jadi pindah domain cukup mengganti env. Bila `MEDIA_BASE_URL` kosong, situs menampilkan placeholder (tanpa video).
 - Nama berkas stabil dan kebab-case, mis. `showcase/livestreaming.mp4` dan `showcase/livestreaming.jpg`. Untuk mengganti isi, unggah nama baru; jangan menimpa nama lama, supaya cache tidak menyajikan versi usang.
 - Beri header `Cache-Control: public, max-age=31536000, immutable` pada berkas video dan poster.
 

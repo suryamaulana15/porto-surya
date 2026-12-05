@@ -2,15 +2,17 @@
 
 Dibaca sebelum membuat atau mengubah UI di `src/`. Sumber token: `src/app/globals.css`.
 
-> Status: **warna sedang dibangun ulang** mengikuti tema yang akan diberikan. Nilai warna di `globals.css` saat ini masih sisa proyek lama dan bersifat sementara. Jangan menambah komponen yang bergantung pada nilai hex tertentu; pakai token.
+> Status: tema gelap terpasang di `globals.css` (dasar hijau-hitam, satu aksen oranye). Tetap pakai token, jangan hex di komponen.
 
 ## Tema & Warna
 
-- Tema, palet, dan warna aksen: **menunggu tema dari pemilik proyek**. Setelah tema ada, bagian ini diisi: daftar token, nilai terang/gelap bila ada keduanya, dan aturan pemakaian aksen.
+- Hanya tema gelap. Dasar hijau-hitam (`background` #0a0c0b, `card` #121614, `border` #232a27), teks `foreground` #e8ece9 dan `muted-foreground` #98a19c.
+- **Aksen tunggal oranye** `primary` #ff8a4c (juga `ring`). Teks di atas oranye memakai `primary-foreground`. Jangan menambah aksen kedua untuk elemen interaktif.
+- Warna status: `success` (hijau), `warning` (kuning), `destructive` (pink). Dipakai untuk status saja, bukan dekorasi.
 - Pakai token dari `globals.css`: `bg-background`, `text-primary`, `text-muted-foreground`, `border-border`. Jangan hardcode hex di komponen.
-- Warna status memakai token `success`, `warning`, dan `destructive`.
 - Bila butuh warna baru, tambahkan token di `globals.css` (di `:root` dan `@theme inline`), bukan hex di komponen.
-- Sisa yang akan dibuang saat tema baru masuk: blok `:root:has(.admin-shell)` (tema admin lama) dan token `--gold`.
+- Teks kecil (di bawah 16px) memakai `muted-foreground` atau lebih terang agar kontras cukup.
+- Satu-satunya hex di luar `globals.css`: `themeColor` di `app/layout.tsx` (API Next.js butuh nilai literal); samakan dengan `--background`.
 
 ## Layout & Breakpoint
 
@@ -25,6 +27,15 @@ Dibaca sebelum membuat atau mengubah UI di `src/`. Sumber token: `src/app/global
 
 - Tailwind utility; gabungkan kelas dengan `cn()` dari `@/lib/utils`.
 - Pakai skala spacing Tailwind (`py-2.75`), bukan nilai arbitrer `py-[11px]`.
+- Ritme jarak, semua kelipatan 4px:
+  - dalam komponen (ikon ke teks, chip): `gap-1.5` sampai `gap-2`
+  - antar elemen dalam card: `gap-3` sampai `gap-4`
+  - padding card: `p-4` di mobile, `md:p-6`
+  - antar card dalam daftar: `gap-4`
+  - antar section halaman: `py-12` di mobile, `md:py-20`
+- Gutter halaman `px-5` di mobile, `md:px-8`, `lg:px-12`; isi dibatasi `max-w-6xl` dan di tengah (`mx-auto`).
+- Teks bacaan dibatasi `max-w-prose` (sekitar 65 karakter) supaya baris tidak terlalu panjang.
+- Hindari tampilan templat: jangan susun semuanya sebagai grid tiga kartu sama besar dengan ikon di atas. Pakai daftar bergaris, tabel ringkas, atau satu kartu besar bila isinya memang satu.
 
 ## Komponen
 
@@ -34,16 +45,17 @@ Dibaca sebelum membuat atau mengubah UI di `src/`. Sumber token: `src/app/global
 
 ## Tipografi
 
-- Font lewat `next/font` di `app/layout.tsx`. Saat ini: **Bricolage Grotesque** (token `--font-heading`) untuk `h1`/`h2` dan **Inter** (token `--font-sans`) untuk isi. Font final mengikuti tema; jangan menambah font lain tanpa keputusan desain.
+- Font lewat `next/font` di `app/layout.tsx`. Saat ini: **Inter Tight** (`--font-sans` untuk isi, `--font-heading` untuk `h1`/`h2`) dan **IBM Plex Mono** (`--font-mono`, kelas `font-mono`) untuk label, metadata, dan teks teknis. Jangan menambah font lain tanpa keputusan desain.
 - Teks dasar 14px (`body`). `h1`/`h2` bobot 700; `h2` 17px. `<small>` 12px berwarna `muted-foreground`.
 - **Teks minimal 12px**, termasuk label, metadata, dan waktu. Skala: 12, 13, 14, 16, 20, 28, lalu 29-42 untuk angka atau judul besar. Pakai `text-[Npx]` dari skala ini; `text-sm`/`text-lg` hanya di komponen shadcn.
 - Bobot: 700 (`font-bold`) untuk judul, 600/500 di komponen shadcn.
 
 ## Radius, Border, Shadow
 
-- Token `--radius` = 0.5625rem (9px). `rounded-md` ≈ 6px dan `rounded-lg` = 9px mengikuti token itu. Nilai bisa berubah bersama tema.
-- Border 1px. Warna lewat `border-border`; `border-input` untuk field.
-- Shadow hanya untuk lapisan melayang (dialog, popover). Panel dan card datar, tanpa glow atau gradasi latar, kecuali tema baru menetapkan lain.
+- Radius kecil dan tegas, bukan bulat. `--radius` = 6px: `rounded-lg` (6px) untuk card dan dialog, `rounded-md` (3px) untuk tombol, input, dan chip, `rounded-sm` (2px) untuk elemen kecil. Jangan pakai `rounded-xl` ke atas atau `rounded-full` kecuali avatar dan titik status.
+- Border 1px (hairline) sebagai pemisah utama, bukan shadow. Warna lewat `border-border`; `border-input` untuk field.
+- Shadow hanya untuk lapisan melayang (dialog, popover), tipis dan gelap. Tanpa glow berwarna.
+- **Tanpa gradasi.** Tombol, card, dan latar memakai warna solid dari token. Jangan gradasi ungu-biru, teks gradasi, blob blur, atau grid titik dekoratif. Kedalaman datang dari lapisan (`background` → `card` → `popover`) dan border.
 
 ## Ikon dan Gambar
 
@@ -52,9 +64,24 @@ Dibaca sebelum membuat atau mengubah UI di `src/`. Sumber token: `src/app/global
 
 ## Motion
 
-- Hanya transisi bawaan komponen shadcn (`animate-in`/`animate-out`, `duration-200` pada dialog) sampai tema menetapkan lain.
+Prinsip: halus dan hemat. Animasi membantu membaca, bukan pamer.
+
+- Komponen shadcn tetap memakai transisi bawaannya (`animate-in`/`animate-out`, `duration-200` pada dialog).
 - `button:hover` memakai `filter: brightness(1.15)` global.
-- `prefers-reduced-motion` mematikan `scroll-behavior` halus. Animasi baru harus menghormati preferensi itu (`motion-reduce:`).
+- **Boleh dipakai:**
+  - Muncul saat discroll: section atau kartu naik sekitar 12px sambil memudar, 300-400ms, **sekali saja** (tidak diulang saat gulir balik).
+  - Hover dan fokus: border kartu berubah ke `primary`, panah kecil bergeser; tombol cukup berubah warna.
+  - Navbar: garis bawah item aktif berpindah halus.
+  - Hero: teks muncul bertahap per baris, sekali saat halaman dibuka.
+  - Poster video: perbesaran sangat tipis saat hover.
+- **Tidak dipakai:** parallax, partikel, kursor khusus, efek mengetik berulang, teks gradasi berkilau, kartu yang miring mengikuti mouse, animasi yang berjalan terus-menerus.
+- **Aturan teknis:**
+  - Hanya animasikan `transform` dan `opacity`. Jangan animasikan lebar, tinggi, atau margin.
+  - Durasi 150-400ms, easing `ease-out`. Tidak ada animasi di atas 600ms kecuali satu kali di hero.
+  - Semua animasi mati bila pengguna memilih mengurangi gerakan: pakai `motion-reduce:` atau `@media (prefers-reduced-motion: reduce)`, dan konten tetap tampil (jangan menyembunyikan elemen yang menunggu animasi).
+  - Konten tidak boleh tersembunyi bila JavaScript gagal; keadaan awal "tersembunyi" hanya diberlakukan setelah klien aktif.
+  - Cukup CSS, Tailwind, `tw-animate-css` (sudah terpasang), dan `IntersectionObserver` kecil. Pustaka animasi (mis. `motion`) hanya ditambah bila CSS tidak cukup, lalu dicatat di sini.
+- Gulir halus pada tautan anchor aktif hanya saat pengguna tidak meminta mengurangi gerakan (sudah di `globals.css`).
 
 ## Pola Komponen
 
@@ -98,5 +125,5 @@ Pola untuk studi kasus Showcase. Hosting dan format video ada di `architecture.m
 
 ## Yang belum terdokumentasi
 
-- Palet dan token warna final, font final, dan gaya komponen khas tema: menunggu tema.
+- Gaya komponen khas tema (mis. panel atau diagram bergaya khusus): belum ditetapkan. Catat di sini saat komponen pertama dibuat.
 - Tambahkan di sini bila ada pola baru yang belum tercatat.

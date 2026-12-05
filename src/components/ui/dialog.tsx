@@ -23,13 +23,13 @@ function DialogContent({
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay
         data-slot="dialog-overlay"
-        className="fixed inset-0 z-100 bg-[#00101cce] backdrop-blur-sm"
+        className="fixed inset-0 z-100 bg-background/80 backdrop-blur-sm"
       />
       <DialogPrimitive.Content
         data-slot="dialog-content"
         aria-describedby={undefined}
         className={cn(
-          "fixed top-1/2 left-1/2 z-100 max-h-[90dvh] w-[calc(100%-40px)] max-w-110 -translate-x-1/2 -translate-y-1/2 overflow-auto rounded-2xl border border-border bg-popover px-5.5 py-7 shadow-[0_15px_80px_#0008] md:p-8.5",
+          "fixed top-1/2 left-1/2 z-100 max-h-[90dvh] w-[calc(100%-40px)] max-w-110 -translate-x-1/2 -translate-y-1/2 overflow-auto rounded-lg border border-border bg-popover px-5.5 py-7 shadow-[0_15px_80px_#0008] md:p-8.5",
           "[&_p]:my-3 [&_p]:leading-[1.7]",
           className,
         )}

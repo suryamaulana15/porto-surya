@@ -1,13 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter } from "next/font/google";
+import { IBM_Plex_Mono, Inter_Tight } from "next/font/google";
+import { Navbar } from "@/components/navbar";
 import { Toaster } from "@/components/ui/sonner";
+import { NAV_ITEMS, SITE_NAME } from "./nav-items";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const bricolage = Bricolage_Grotesque({
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-bricolage",
+  variable: "--font-inter-tight",
+});
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
 });
 
 export const metadata: Metadata = {
@@ -21,7 +26,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0b1220",
+  themeColor: "#0a0c0b",
 };
 
 export default function RootLayout({
@@ -30,9 +35,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className={`${inter.variable} ${bricolage.variable}`}>
+    <html lang="id" className={`${interTight.variable} ${plexMono.variable}`}>
       {/* ekstensi browser (mis. ColorZilla) menambah atribut ke <body> sebelum React berjalan */}
       <body suppressHydrationWarning>
+        <Navbar siteName={SITE_NAME} items={NAV_ITEMS} />
         {children}
         <Toaster />
       </body>

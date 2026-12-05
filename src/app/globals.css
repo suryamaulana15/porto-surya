@@ -10,8 +10,9 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
-  --font-heading: var(--font-bricolage), Arial, Helvetica, sans-serif;
+  --font-sans: var(--font-inter-tight), Arial, Helvetica, sans-serif;
+  --font-heading: var(--font-inter-tight), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -30,7 +31,6 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-gold: var(--gold);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --radius-sm: calc(var(--radius) - 4px);
@@ -47,30 +47,29 @@
   --color-sidebar: var(--sidebar);
 }
 
-/* Porto Surya hanya memakai tema gelap */
+/* Porto Surya hanya memakai tema gelap: dasar hijau-hitam, satu aksen oranye */
 :root {
-  --radius: 0.5625rem;
-  --background: #0b1220;
-  --foreground: #e7edf7;
-  --card: #121a2a;
-  --card-foreground: #e7edf7;
-  --popover: #172134;
-  --popover-foreground: #e7edf7;
-  --primary: #08d0ed;
-  --primary-foreground: #002437;
-  --secondary: #172033;
-  --secondary-foreground: #e7edf7;
-  --muted: #172033;
-  --muted-foreground: #94a3bb;
-  --accent: #1a2438;
-  --accent-foreground: #e7edf7;
-  --destructive: #ffa2b0;
-  --border: #222d42;
-  --input: #34425c;
-  --ring: #08d0ed;
-  --gold: #f1d56d;
-  --success: #7ad9a3;
-  --warning: #e8c15a;
+  --radius: 0.375rem;
+  --background: #0a0c0b;
+  --foreground: #e8ece9;
+  --card: #121614;
+  --card-foreground: #e8ece9;
+  --popover: #181d1b;
+  --popover-foreground: #e8ece9;
+  --primary: #ff8a4c;
+  --primary-foreground: #0a0c0b;
+  --secondary: #181d1b;
+  --secondary-foreground: #e8ece9;
+  --muted: #181d1b;
+  --muted-foreground: #98a19c;
+  --accent: #1f2523;
+  --accent-foreground: #e8ece9;
+  --destructive: #ff7aa8;
+  --border: #232a27;
+  --input: #343c38;
+  --ring: #ff8a4c;
+  --success: #3ddc97;
+  --warning: #ffb547;
   --sidebar: var(--card);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -79,44 +78,12 @@
   --sidebar-accent-foreground: var(--accent-foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
-}
-
-/* Tema admin: alat kerja, lebih netral dan tenang daripada beranda.
-   :has() agar portal (dialog) di luar .admin-shell ikut berganti. */
-:root:has(.admin-shell) {
-  --background: #10151c;
-  --foreground: #e6e9ee;
-  --card: #161c25;
-  --card-foreground: #e6e9ee;
-  --popover: #1b222d;
-  --popover-foreground: #e6e9ee;
-  --primary: #5bb4e0;
-  --primary-foreground: #0a1b27;
-  --secondary: #1b222d;
-  --secondary-foreground: #e6e9ee;
-  --muted: #1b222d;
-  --muted-foreground: #9aa4b5;
-  --accent: #1f2733;
-  --accent-foreground: #e6e9ee;
-  --border: #262f3c;
-  --input: #364256;
-  --ring: #5bb4e0;
-  --sidebar: var(--card);
-  --sidebar-foreground: var(--foreground);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: var(--accent-foreground);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
-}
-:root:has(.admin-shell) body {
-  background: var(--background);
 }
 
 @layer base {
   html {
     line-height: normal;
+    scroll-padding-top: 4rem; /* tinggi navbar (h-14) + sedikit jarak */
   }
   body {
     background: var(--background);
@@ -155,6 +122,12 @@
   input:focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 

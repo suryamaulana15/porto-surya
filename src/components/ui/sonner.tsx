@@ -17,7 +17,7 @@ function Toaster(props: ToasterProps) {
           "--normal-bg": "var(--popover)",
           "--normal-border": "var(--primary)",
           "--normal-text": "var(--foreground)",
-          "--border-radius": "9px",
+          "--border-radius": "var(--radius)",
         } as React.CSSProperties
       }
       toastOptions={{
