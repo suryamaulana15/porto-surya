@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* breakpoint mengikuti desain lama: mobile <=700px, tablet <=1100px, wide >=1450px */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-md: 43.8125rem; /* 701px */
+  --breakpoint-lg: 68.8125rem; /* 1101px */
+  --breakpoint-xl: 90.625rem; /* 1450px */
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
+  --font-heading: var(--font-bricolage), Arial, Helvetica, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+}
+
+/* Porto Surya hanya memakai tema gelap */
+:root {
+  --radius: 0.5625rem;
+  --background: #0b1220;
+  --foreground: #e7edf7;
+  --card: #121a2a;
+  --card-foreground: #e7edf7;
+  --popover: #172134;
+  --popover-foreground: #e7edf7;
+  --primary: #08d0ed;
+  --primary-foreground: #002437;
+  --secondary: #172033;
+  --secondary-foreground: #e7edf7;
+  --muted: #172033;
+  --muted-foreground: #94a3bb;
+  --accent: #1a2438;
+  --accent-foreground: #e7edf7;
+  --destructive: #ffa2b0;
+  --border: #222d42;
+  --input: #34425c;
+  --ring: #08d0ed;
+  --gold: #f1d56d;
+  --success: #7ad9a3;
+  --warning: #e8c15a;
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+/* Tema admin: alat kerja, lebih netral dan tenang daripada beranda.
+   :has() agar portal (dialog) di luar .admin-shell ikut berganti. */
+:root:has(.admin-shell) {
+  --background: #10151c;
+  --foreground: #e6e9ee;
+  --card: #161c25;
+  --card-foreground: #e6e9ee;
+  --popover: #1b222d;
+  --popover-foreground: #e6e9ee;
+  --primary: #5bb4e0;
+  --primary-foreground: #0a1b27;
+  --secondary: #1b222d;
+  --secondary-foreground: #e6e9ee;
+  --muted: #1b222d;
+  --muted-foreground: #9aa4b5;
+  --accent: #1f2733;
+  --accent-foreground: #e6e9ee;
+  --border: #262f3c;
+  --input: #364256;
+  --ring: #5bb4e0;
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+:root:has(.admin-shell) body {
+  background: var(--background);
+}
+
+@layer base {
+  html {
+    line-height: normal;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 14px;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+  h2 {
+    font-size: 17px;
+  }
+  small {
+    font-size: 12px;
+    color: var(--muted-foreground);
+  }
+  a {
+    color: var(--primary);
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    cursor: pointer;
+    padding: 1px 6px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:hover {
+    filter: brightness(1.15);
+  }
+  input {
+    padding: 1px 2px;
+  }
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

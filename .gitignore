@@ -1,0 +1,14 @@
+# hasil kerja agent (spec, plan, report)
+docs/specs/
+docs/plans/
+docs/reports/
+
+# dependensi dan hasil build
+node_modules/
+.next/
+
+# env (simpan .env.example)
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
