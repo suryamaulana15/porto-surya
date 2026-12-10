@@ -11,9 +11,9 @@ describe("NAV_ITEMS", () => {
   it("urutan sesuai section di beranda", () => {
     expect(NAV_ITEMS.map((item) => item.id)).toEqual([
       "beranda",
+      "stack",
       "showcase",
       "pengalaman",
-      "stack",
       "kontak",
     ]);
   });

@@ -1,7 +1,10 @@
 import { Section } from "@/components/section";
 import { getMediaBaseUrl } from "@/config/env";
 import { ExperienceList } from "@/modules/experience/components/experience-list";
-import { experience } from "@/modules/experience/experience.data";
+import {
+  experience,
+  personalProjects,
+} from "@/modules/experience/experience.data";
 import { ContactForm } from "@/modules/contact/components/contact-form";
 import { Hero } from "@/modules/profile/components/hero";
 import { ContactLinks } from "@/modules/profile/components/contact-links";
@@ -18,14 +21,16 @@ export default function Page() {
   return (
     <main id="konten">
       <Hero profile={profile} />
+      <Section id="stack" title="Stack">
+        <StackGroups groups={stackGroups} />
+      </Section>
       <Section id="showcase" title="Showcase">
         <ShowcaseList entries={showcase} mediaBaseUrl={getMediaBaseUrl()} />
       </Section>
       <Section id="pengalaman" title="Pengalaman">
         <ExperienceList entries={experience} />
-      </Section>
-      <Section id="stack" title="Stack">
-        <StackGroups groups={stackGroups} />
+        <h3 className="mt-12 mb-6">Proyek Pribadi</h3>
+        <ExperienceList entries={personalProjects} />
       </Section>
       <Section id="kontak" title="Kontak">
         <div className="grid gap-8 md:grid-cols-[14rem_1fr] md:gap-12">

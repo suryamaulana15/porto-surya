@@ -5,28 +5,69 @@ export const profile: Profile = {
   name: "Surya Maulana",
   role: "Tech Lead Full Stack",
   headline:
-    "Membangun produk web dari nol sampai berjalan di produksi, dari antarmuka sampai layanan di belakangnya.",
+    "Delapan tahun sebagai developer, tiga tahun terakhir merancang aplikasi dari nol sampai berjalan di produksi dan melayani 12 ribu pengguna terdaftar, dengan tim kecil.",
   summary:
-    "Memimpin pengembangan aplikasi dengan banyak fitur: merancang arsitektur, membagi pekerjaan tim, dan memastikan setiap fitur sampai ke pengguna.",
-  focus: ["Frontend Web", "Backend", "Arsitektur", "Memimpin Tim"],
+    "Full stack developer dengan delapan tahun pengalaman, dari backend Laravel dan frontend React sampai memimpin pengembangan aplikasi dari nol di Michan. Terbiasa mengerjakan seluruh siklus dengan tim kecil: menentukan arah produk bersama owner dan C-level, merancang UI/UX, membangun backend dan frontend dengan clean architecture dan test, membimbing junior dan tim mobile, sampai memantau produksi dengan Grafana dan Prometheus. Memakai Claude setiap hari untuk brainstorming, implementasi, dan test case.",
+  focus: [
+    "Full Stack",
+    "Clean Architecture",
+    "Pengujian",
+    "Monitoring",
+    "Memimpin Tim",
+    "Kerja dengan Claude",
+  ],
 };
 
 export const stackGroups: readonly StackGroup[] = [
   {
     name: "Frontend",
-    items: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+    items: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Material UI",
+      "Ant Design",
+      "Redux Toolkit",
+    ],
   },
   {
     name: "Backend",
-    items: ["Node.js", "REST", "WebSocket", "PostgreSQL", "Redis"],
+    items: [
+      "Node.js",
+      "Laravel",
+      "REST",
+      "WebSocket",
+      "MySQL",
+      "Redis",
+      "BullMQ",
+      "Worker & Cron",
+    ],
   },
   {
     name: "Infrastruktur",
-    items: ["Docker", "Nginx", "Cloudflare R2", "CI/CD"],
+    items: [
+      "Docker",
+      "Caddy",
+      "Cloudflare R2",
+      "CI/CD",
+      "Grafana",
+      "Prometheus",
+      "MySQL Exporter",
+      "Node Exporter",
+      "Alerting",
+    ],
   },
   {
     name: "Praktik",
-    items: ["Desain arsitektur", "Code review", "Mentoring", "Pengujian"],
+    items: [
+      "Clean architecture",
+      "Pengujian per fitur",
+      "Design system",
+      "Mentoring",
+      "Alur kerja dengan Claude",
+    ],
   },
 ];
 

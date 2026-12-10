@@ -14,7 +14,7 @@ describe("showcase.data", () => {
 
   it("video dan poster berupa path relatif, bukan URL penuh", () => {
     for (const entry of showcase) {
-      expect(entry.video).toMatch(/^showcase\/[a-z0-9-]+\.mp4$/);
+      expect(entry.video).toMatch(/^showcase\/[a-z0-9-]+\.(mp4|mov)$/);
       expect(entry.poster).toMatch(/^showcase\/[a-z0-9-]+\.jpg$/);
     }
   });

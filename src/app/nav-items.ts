@@ -4,8 +4,8 @@ export const SITE_NAME = "Porto Surya";
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: "Beranda", id: "beranda" },
+  { label: "Stack", id: "stack" },
   { label: "Showcase", id: "showcase" },
   { label: "Pengalaman", id: "pengalaman" },
-  { label: "Stack", id: "stack" },
   { label: "Kontak", id: "kontak" },
 ];

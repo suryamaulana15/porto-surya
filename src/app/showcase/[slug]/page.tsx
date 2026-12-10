@@ -78,20 +78,24 @@ export default async function ShowcasePage({ params }: Props) {
             <p className="max-w-prose text-muted-foreground">{entry.result}</p>
           </section>
 
-          <section className="mt-8 flex flex-col gap-3">
-            <h2>Keputusan arsitektur</h2>
-            <ul className="flex flex-col gap-2.5">
-              {entry.decisions.map((item) => (
-                <li
-                  key={item.decision}
-                  className="rounded-md border border-border bg-card p-4"
-                >
-                  <p className="font-medium text-foreground">{item.decision}</p>
-                  <p className="mt-1 text-muted-foreground">{item.reason}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {entry.decisions.length > 0 && (
+            <section className="mt-8 flex flex-col gap-3">
+              <h2>Keputusan arsitektur</h2>
+              <ul className="flex flex-col gap-2.5">
+                {entry.decisions.map((item) => (
+                  <li
+                    key={item.decision}
+                    className="rounded-md border border-border bg-card p-4"
+                  >
+                    <p className="font-medium text-foreground">
+                      {item.decision}
+                    </p>
+                    <p className="mt-1 text-muted-foreground">{item.reason}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <section className="mt-8 flex flex-col gap-3">
             <h2>Skala tim dan peran</h2>
