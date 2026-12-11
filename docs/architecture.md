@@ -83,6 +83,7 @@ komponen klien → Server Action → parse input dengan Zod → hasil → revali
 
 - Satu-satunya tempat membaca `process.env` adalah `src/config/env.ts` (server-only). Berisi satu fungsi per variabel (saat ini `getMediaBaseUrl()`); variabel baru ditambah di sana dan di `.env.example`.
 - Salin `.env.example` ke `.env.local` untuk lokal. Jangan commit `.env.local`.
+- `CV_PHONE` (opsional): nomor telepon di halaman `/cv`, lewat `getCvPhone()`. Sengaja tidak ada di repo; isi di `.env.local` lalu build lokal untuk mencetak PDF. Di Vercel dibiarkan kosong, jadi nomor tidak tampil di situs publik.
 - Variabel yang direncanakan: `MEDIA_BASE_URL` (alamat publik bucket R2, lihat bagian 10). Dibaca di server dan diteruskan lewat props.
 
 ## 8. Menambah Modul

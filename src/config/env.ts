@@ -9,3 +9,11 @@ export function getMediaBaseUrl(): string | undefined {
   new URL(raw); // gagal keras bila salah ketik, daripada menghasilkan tautan rusak
   return raw;
 }
+
+/** Nomor telepon untuk CV; undefined bila CV_PHONE kosong. Tidak disimpan di repo agar tidak ikut terbit. */
+export function getCvPhone(): { display: string; href: string } | undefined {
+  const display = process.env.CV_PHONE?.trim();
+  if (!display) return undefined;
+  const digits = display.replace(/[^\d+]/g, "");
+  return { display, href: `tel:${digits}` };
+}

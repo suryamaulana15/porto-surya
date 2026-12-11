@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PrintButton } from "@/components/print-button";
+import { getCvPhone } from "@/config/env";
 import {
   education,
   experience,
@@ -72,6 +73,7 @@ function CvEntry({ entry }: { entry: ExperienceEntry }) {
 }
 
 export default function CvPage() {
+  const phone = getCvPhone();
   return (
     <main id="konten" className="cv min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-[210mm] px-5 py-8 md:px-8 print:max-w-none print:p-0">
@@ -93,13 +95,10 @@ export default function CvPage() {
                   </a>
                 </li>
               ))}
-              {profile.phone && (
+              {phone && (
                 <li>
-                  <a
-                    href={profile.phone.href}
-                    className="underline underline-offset-2"
-                  >
-                    {profile.phone.display}
+                  <a href={phone.href} className="underline underline-offset-2">
+                    {phone.display}
                   </a>
                 </li>
               )}
