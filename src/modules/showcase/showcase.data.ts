@@ -22,7 +22,7 @@ export const showcase: readonly ShowcaseEntry[] = [
     ],
     teamScale:
       "Tim developer kecil; memimpin perancangan, pengembangan, dan pengujian sampai rilis.",
-    video: "showcase/layanan-order.MP4",
+    video: "showcase/layanan-order-720p.mp4",
     poster: "showcase/layanan-order.jpg",
   },
   // {
@@ -68,7 +68,7 @@ export const showcase: readonly ShowcaseEntry[] = [
     ],
     teamScale:
       "Tim developer kecil; memimpin pemilihan pendekatan, integrasi, dan pengujian sampai rilis.",
-    video: "showcase/livestreaming-mabar-vip.mp4",
+    video: "showcase/livestreaming-mabar-vip-720p.mp4",
     poster: "showcase/livestreaming-mabar-vip.jpg",
   },
   {
@@ -85,7 +85,7 @@ export const showcase: readonly ShowcaseEntry[] = [
     decisions: [],
     teamScale:
       "Tim developer kecil; memimpin perancangan, pengembangan, dan pengujian sampai rilis.",
-    video: "showcase/gift.mp4",
+    video: "showcase/gift-720p.mp4",
     poster: "showcase/gift.jpg",
   },
   {
@@ -100,7 +100,7 @@ export const showcase: readonly ShowcaseEntry[] = [
     decisions: [],
     teamScale:
       "Tim developer kecil; memimpin perancangan, pengembangan, dan pengujian sampai rilis.",
-    video: "showcase/gacha.mp4",
+    video: "showcase/gacha-720p.mp4",
     poster: "showcase/game-gacha.jpg",
   },
   {
@@ -117,8 +117,8 @@ export const showcase: readonly ShowcaseEntry[] = [
     decisions: [],
     teamScale:
       "Melanjutkan pengembangan game yang awalnya dikerjakan solo; mengerjakan penghubung ke API, pembelian nyawa, dan leaderboard.",
-    video: "showcase/run-witch-run.mp4",
-    poster: "showcase/run-witch-tun.png",
+    video: "showcase/run-witch-run-720p.mp4",
+    poster: "showcase/run-witch-run.jpg",
   },
   //   {
   //     slug: "leveling-vip-svip",
@@ -189,8 +189,8 @@ export const showcase: readonly ShowcaseEntry[] = [
     decisions: [],
     teamScale:
       "Tim developer kecil; memimpin perancangan, pengembangan, dan pengujian sampai rilis.",
-    video: "showcase/web.mov",
-    poster: "showcase/web.png",
+    video: "showcase/web-720p.mp4",
+    poster: "showcase/web.jpg",
   },
   {
     slug: "web-michan-topup",
@@ -205,8 +205,8 @@ export const showcase: readonly ShowcaseEntry[] = [
     decisions: [],
     teamScale:
       "Tim developer kecil; memimpin perancangan, pengembangan, dan pengujian sampai rilis.",
-    video: "showcase/web-topup.mov",
-    poster: "showcase/web-topup.png",
+    video: "showcase/web-topup-720p.mp4",
+    poster: "showcase/web-topup.jpg",
   },
 ];
 
