@@ -19,6 +19,7 @@ export type Profile = {
   /** area keahlian singkat, tampil sebagai label mono */
   focus: readonly string[];
   /** hanya tampil di CV (/cv), tidak di beranda */
+  photo?: string;
   phone?: { display: string; href: string };
   /** kota domisili, hanya tampil di CV */
   location?: string;

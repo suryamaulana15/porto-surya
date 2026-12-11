@@ -7,6 +7,7 @@ export const profile: Profile = {
     "Delapan tahun sebagai developer, tiga tahun terakhir merancang aplikasi dari nol sampai berjalan di produksi dan melayani 12 ribu pengguna terdaftar, dengan tim kecil.",
   summary:
     "Full stack developer dengan delapan tahun pengalaman, dari backend Express.js dan frontend React sampai memimpin pengembangan aplikasi dari nol di Michan. Terbiasa mengerjakan seluruh siklus dengan tim kecil: menentukan arah produk bersama owner dan C-level, merancang UI/UX, membangun backend dan frontend dengan clean architecture dan test, membantu developer frontend mobile junior mengintegrasikan API, sampai memantau produksi dengan Grafana dan Prometheus.",
+  photo: "/foto-surya.jpg",
   location: "Tangerang Selatan",
   focus: [
     "Full Stack",
