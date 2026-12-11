@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PrintButton } from "@/components/print-button";
 import {
   education,
@@ -78,31 +79,41 @@ export default function CvPage() {
           <PrintButton>Cetak atau simpan PDF</PrintButton>
         </div>
 
-        <header>
-          <h1 className="text-[26px] leading-tight">{profile.name}</h1>
-          <p className="mt-1 font-mono text-[13px] text-primary">
-            {profile.role}
-          </p>
-          <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[12.5px]">
-            {contactLinks.map((link) => (
-              <li key={link.label}>
-                <a href={link.href} className="underline underline-offset-2">
-                  {link.display}
-                </a>
-              </li>
-            ))}
-            {profile.phone && (
-              <li>
-                <a
-                  href={profile.phone.href}
-                  className="underline underline-offset-2"
-                >
-                  {profile.phone.display}
-                </a>
-              </li>
-            )}
-            {profile.location && <li>{profile.location}</li>}
-          </ul>
+        <header className="flex items-start justify-between gap-6">
+          <div>
+            <h1 className="text-[26px] leading-tight">{profile.name}</h1>
+            <p className="mt-1 font-mono text-[13px] text-primary">
+              {profile.role}
+            </p>
+            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[12.5px]">
+              {contactLinks.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} className="underline underline-offset-2">
+                    {link.display}
+                  </a>
+                </li>
+              ))}
+              {profile.phone && (
+                <li>
+                  <a
+                    href={profile.phone.href}
+                    className="underline underline-offset-2"
+                  >
+                    {profile.phone.display}
+                  </a>
+                </li>
+              )}
+              {profile.location && <li>{profile.location}</li>}
+            </ul>
+          </div>
+          <Image
+            src="/foto-surya.jpg"
+            alt={`Foto ${profile.name}`}
+            width={400}
+            height={400}
+            priority
+            className="h-[34mm] w-[26mm] shrink-0 rounded-sm object-cover object-top"
+          />
         </header>
 
         <CvSection title="Ringkasan">
