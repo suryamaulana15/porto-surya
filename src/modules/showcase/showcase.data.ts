@@ -120,64 +120,64 @@ export const showcase: readonly ShowcaseEntry[] = [
     video: "showcase/run-witch-run.mp4",
     poster: "showcase/run-witch-tun.png",
   },
-  {
-    slug: "leveling-vip-svip",
-    title: "Leveling Sultan VIP dan SVIP",
-    role: "Memimpin desain, pengembangan, dan pengujian sampai rilis",
-    summary:
-      "Dua jalur level untuk user: VIP dari koin yang dihabiskan, SVIP dari top up koin. Semakin tinggi level, semakin banyak item yang didapat.",
-    stack: ["Node.js", "Express.js", "MySQL", "Redis"],
-    problem:
-      "User yang rajin memakai koin dan rutin top up belum mendapat pengakuan dan keuntungan yang jelas dari aktivitasnya.",
-    result:
-      "VIP naik dari poin pengalaman (EXP) koin yang sudah dihabiskan dan tidak pernah reset. SVIP naik dari EXP koin yang di-top up, dan di-reset tiap bulan bila bulan berikutnya tidak memenuhi minimal top up. Semakin besar levelnya, semakin banyak item yang didapat.",
-    decisions: [
-      {
-        decision:
-          "VIP dari koin yang dihabiskan tanpa reset, SVIP dari top up dengan reset bulanan",
-        reason:
-          "VIP menghargai aktivitas sepanjang waktu, sedangkan SVIP menjaga top up tetap berjalan setiap bulan.",
-      },
-    ],
-    teamScale:
-      "Tim developer kecil; memimpin perancangan, pengembangan, dan pengujian sampai rilis.",
-    video: "showcase/leveling-vip-svip.mp4",
-    poster: "showcase/leveling-vip-svip.jpg",
-  },
-  {
-    slug: "event-rutin",
-    title: "Event Berbasis Waktu dan Rutin",
-    role: "Memimpin desain, pengembangan, dan pengujian sampai rilis",
-    summary:
-      "Event rutin berbasis waktu: login harian dalam satu minggu, diskon first order, dan diskon first top up.",
-    stack: ["Node.js", "Express.js", "MySQL", "Redis"],
-    problem:
-      "Michan butuh cara rutin mendorong user kembali login, melakukan order pertama, dan top up pertama.",
-    result:
-      "Tiga event berjalan: login harian dalam satu minggu, diskon first order, dan diskon first top up. Reward yang didapat user menyesuaikan apa saja yang sudah diselesaikan.",
-    decisions: [],
-    teamScale:
-      "Tim developer kecil; memimpin perancangan, pengembangan, dan pengujian sampai rilis.",
-    video: "showcase/event-rutin.mp4",
-    poster: "showcase/event-rutin.jpg",
-  },
-  {
-    slug: "leaderboard",
-    title: "Leaderboard Hero, Favorite, dan Sultan",
-    role: "Memimpin desain, pengembangan, dan pengujian sampai rilis",
-    summary:
-      "Tiga leaderboard: Hero untuk player, Favorite untuk penerima gift, dan Sultan untuk user yang paling banyak menghabiskan koin.",
-    stack: ["Node.js", "Express.js", "MySQL", "Redis"],
-    problem:
-      "Player aktif, penerima gift, dan user dengan pengeluaran besar belum punya tempat untuk dikenali.",
-    result:
-      "Hero menghitung banyaknya player melayani order game. Favorite menghitung banyaknya koin yang user terima dari gift. Sultan menghitung banyaknya koin yang user habiskan untuk order layanan game, kirim gift, dan memainkan game gacha.",
-    decisions: [],
-    teamScale:
-      "Tim developer kecil; memimpin perancangan, pengembangan, dan pengujian sampai rilis.",
-    video: "showcase/leaderboard.mp4",
-    poster: "showcase/leaderboard.jpg",
-  },
+  //   {
+  //     slug: "leveling-vip-svip",
+  //     title: "Leveling Sultan VIP dan SVIP",
+  //     role: "Memimpin desain, pengembangan, dan pengujian sampai rilis",
+  //     summary:
+  //       "Dua jalur level untuk user: VIP dari koin yang dihabiskan, SVIP dari top up koin. Semakin tinggi level, semakin banyak item yang didapat.",
+  //     stack: ["Node.js", "Express.js", "MySQL", "Redis"],
+  //     problem:
+  //       "User yang rajin memakai koin dan rutin top up belum mendapat pengakuan dan keuntungan yang jelas dari aktivitasnya.",
+  //     result:
+  //       "VIP naik dari poin pengalaman (EXP) koin yang sudah dihabiskan dan tidak pernah reset. SVIP naik dari EXP koin yang di-top up, dan di-reset tiap bulan bila bulan berikutnya tidak memenuhi minimal top up. Semakin besar levelnya, semakin banyak item yang didapat.",
+  //     decisions: [
+  //       {
+  //         decision:
+  //           "VIP dari koin yang dihabiskan tanpa reset, SVIP dari top up dengan reset bulanan",
+  //         reason:
+  //           "VIP menghargai aktivitas sepanjang waktu, sedangkan SVIP menjaga top up tetap berjalan setiap bulan.",
+  //       },
+  //     ],
+  //     teamScale:
+  //       "Tim developer kecil; memimpin perancangan, pengembangan, dan pengujian sampai rilis.",
+  //     video: "showcase/leveling-vip-svip.mp4",
+  //     poster: "showcase/leveling-vip-svip.jpg",
+  //   },
+  //   {
+  //     slug: "event-rutin",
+  //     title: "Event Berbasis Waktu dan Rutin",
+  //     role: "Memimpin desain, pengembangan, dan pengujian sampai rilis",
+  //     summary:
+  //       "Event rutin berbasis waktu: login harian dalam satu minggu, diskon first order, dan diskon first top up.",
+  //     stack: ["Node.js", "Express.js", "MySQL", "Redis"],
+  //     problem:
+  //       "Michan butuh cara rutin mendorong user kembali login, melakukan order pertama, dan top up pertama.",
+  //     result:
+  //       "Tiga event berjalan: login harian dalam satu minggu, diskon first order, dan diskon first top up. Reward yang didapat user menyesuaikan apa saja yang sudah diselesaikan.",
+  //     decisions: [],
+  //     teamScale:
+  //       "Tim developer kecil; memimpin perancangan, pengembangan, dan pengujian sampai rilis.",
+  //     video: "showcase/event-rutin.mp4",
+  //     poster: "showcase/event-rutin.jpg",
+  //   },
+  //   {
+  //     slug: "leaderboard",
+  //     title: "Leaderboard Hero, Favorite, dan Sultan",
+  //     role: "Memimpin desain, pengembangan, dan pengujian sampai rilis",
+  //     summary:
+  //       "Tiga leaderboard: Hero untuk player, Favorite untuk penerima gift, dan Sultan untuk user yang paling banyak menghabiskan koin.",
+  //     stack: ["Node.js", "Express.js", "MySQL", "Redis"],
+  //     problem:
+  //       "Player aktif, penerima gift, dan user dengan pengeluaran besar belum punya tempat untuk dikenali.",
+  //     result:
+  //       "Hero menghitung banyaknya player melayani order game. Favorite menghitung banyaknya koin yang user terima dari gift. Sultan menghitung banyaknya koin yang user habiskan untuk order layanan game, kirim gift, dan memainkan game gacha.",
+  //     decisions: [],
+  //     teamScale:
+  //       "Tim developer kecil; memimpin perancangan, pengembangan, dan pengujian sampai rilis.",
+  //     video: "showcase/leaderboard.mp4",
+  //     poster: "showcase/leaderboard.jpg",
+  //   },
   {
     slug: "web-michan",
     title: "Web Michan",
