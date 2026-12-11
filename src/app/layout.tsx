@@ -20,7 +20,8 @@ export const metadata: Metadata = {
     default: "Porto Surya",
     template: "%s · Porto Surya",
   },
-  description: "Portofolio Surya.",
+  description:
+    "Portofolio Surya Maulana, Tech Lead dan Full Stack Developer: studi kasus fitur, pengalaman, dan stack.",
 };
 
 export const viewport: Viewport = {
