@@ -16,6 +16,8 @@ export type Profile = {
   /** satu kalimat dampak, tampil di hero */
   headline: string;
   summary: string;
+  /** Ringkasan khusus CV; bila kosong CV memakai summary. */
+  cvSummary?: string;
   /** area keahlian singkat, tampil sebagai label mono */
   focus: readonly string[];
   /** hanya tampil di CV (/cv), tidak di beranda */

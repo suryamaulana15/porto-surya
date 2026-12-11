@@ -116,7 +116,9 @@ export default function CvPage() {
         </header>
 
         <CvSection title="Ringkasan">
-          <p className="text-[12.5px]">{profile.summary}</p>
+          <p className="text-[12.5px]">
+            {profile.cvSummary ?? profile.summary}
+          </p>
         </CvSection>
 
         <CvSection title="Pengalaman">
