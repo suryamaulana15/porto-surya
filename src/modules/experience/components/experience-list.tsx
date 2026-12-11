@@ -23,18 +23,30 @@ export function ExperienceList({
               <p className="mt-1 font-mono text-[13px] text-primary">
                 {entry.company}
               </p>
+              {entry.href && (
+                <a
+                  href={entry.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex min-h-11 items-center font-mono text-[13px] text-muted-foreground underline underline-offset-4 hover:text-foreground"
+                >
+                  {new URL(entry.href).host} ↗
+                </a>
+              )}
             </div>
             <p className="max-w-prose text-muted-foreground">{entry.summary}</p>
-            <ul className="flex max-w-prose flex-col gap-1.5 text-muted-foreground">
-              {entry.highlights.map((item) => (
-                <li key={item} className="flex gap-2">
-                  <span aria-hidden className="text-primary">
-                    –
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+            {entry.highlights.length > 0 && (
+              <ul className="flex max-w-prose flex-col gap-1.5 text-muted-foreground">
+                {entry.highlights.map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <span aria-hidden className="text-primary">
+                      –
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </li>
       ))}

@@ -1,13 +1,13 @@
-// DUMMY: ganti sebelum publikasi
 import type { ContactLink, Profile, StackGroup } from "./profile.types";
 
 export const profile: Profile = {
   name: "Surya Maulana",
-  role: "Tech Lead Full Stack",
+  role: "Tech Lead dan Full Stack Developer",
   headline:
     "Delapan tahun sebagai developer, tiga tahun terakhir merancang aplikasi dari nol sampai berjalan di produksi dan melayani 12 ribu pengguna terdaftar, dengan tim kecil.",
   summary:
-    "Full stack developer dengan delapan tahun pengalaman, dari backend Laravel dan frontend React sampai memimpin pengembangan aplikasi dari nol di Michan. Terbiasa mengerjakan seluruh siklus dengan tim kecil: menentukan arah produk bersama owner dan C-level, merancang UI/UX, membangun backend dan frontend dengan clean architecture dan test, membimbing junior dan tim mobile, sampai memantau produksi dengan Grafana dan Prometheus. Memakai Claude setiap hari untuk brainstorming, implementasi, dan test case.",
+    "Full stack developer dengan delapan tahun pengalaman, dari backend Express.js dan frontend React sampai memimpin pengembangan aplikasi dari nol di Michan. Terbiasa mengerjakan seluruh siklus dengan tim kecil: menentukan arah produk bersama owner dan C-level, merancang UI/UX, membangun backend dan frontend dengan clean architecture dan test, membantu developer frontend mobile junior mengintegrasikan API, sampai memantau produksi dengan Grafana dan Prometheus.",
+  location: "Tangerang Selatan",
   focus: [
     "Full Stack",
     "Clean Architecture",
@@ -21,25 +21,18 @@ export const profile: Profile = {
 export const stackGroups: readonly StackGroup[] = [
   {
     name: "Frontend",
-    items: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "shadcn/ui",
-      "Material UI",
-      "Ant Design",
-      "Redux Toolkit",
-    ],
+    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"],
   },
   {
     name: "Backend",
     items: [
       "Node.js",
+      "Express.js",
       "Laravel",
       "REST",
-      "WebSocket",
       "MySQL",
+      "Sequelize",
+      "Firebase / Firestore",
       "Redis",
       "BullMQ",
       "Worker & Cron",
@@ -49,6 +42,7 @@ export const stackGroups: readonly StackGroup[] = [
     name: "Infrastruktur",
     items: [
       "Docker",
+      "Docker Compose",
       "Caddy",
       "Cloudflare R2",
       "CI/CD",
@@ -56,6 +50,7 @@ export const stackGroups: readonly StackGroup[] = [
       "Prometheus",
       "MySQL Exporter",
       "Node Exporter",
+      "Blackbox Exporter",
       "Alerting",
     ],
   },
@@ -65,22 +60,33 @@ export const stackGroups: readonly StackGroup[] = [
       "Clean architecture",
       "Pengujian per fitur",
       "Design system",
-      "Mentoring",
       "Alur kerja dengan Claude",
     ],
   },
 ];
 
+/** Keahlian utama; tampil paling atas di CV. Nama harus sama dengan item di stackGroups. */
+export const mainSkills: readonly string[] = [
+  "Full Stack",
+  "Next.js",
+  "TypeScript",
+  "Tailwind CSS",
+  "shadcn/ui",
+  "Express.js",
+  "Sequelize",
+  "Redis",
+  "BullMQ",
+];
+
 export const contactLinks: readonly ContactLink[] = [
   {
     label: "Email",
-    href: "mailto:halo@example.com",
-    display: "halo@example.com",
+    href: "mailto:suryamaulana1980@gmail.com",
+    display: "suryamaulana1980@gmail.com",
   },
-  { label: "GitHub", href: "https://github.com/", display: "github.com" },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/",
-    display: "linkedin.com",
+    href: "https://www.linkedin.com/in/surya-maulana-412188190/",
+    display: "linkedin.com/in/surya-maulana-412188190",
   },
 ];

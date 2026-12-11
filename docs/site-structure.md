@@ -22,13 +22,13 @@ Tidak ada route handler. Tidak ada halaman `/tentang`, `/pengalaman`, dan sejeni
 
 Urutan sama dengan menu. Tiap section punya `id` untuk anchor.
 
-| Menu       | `id`         | Isi                                                                                    |
-| ---------- | ------------ | -------------------------------------------------------------------------------------- |
-| Beranda    | `beranda`    | Nama, peran (tech lead full stack), satu kalimat dampak, tombol ke Showcase dan Kontak |
-| Stack      | `stack`      | Teknologi FE, BE, infrastruktur; dikelompokkan, ringkas, font mono                     |
-| Showcase   | `showcase`   | Kartu 7 fitur Michan (lihat bagian 5); tiap kartu menaut ke `/showcase/[slug]`         |
-| Pengalaman | `pengalaman` | Jalur karier, skala tim, peran memimpin; subbagian Proyek Pribadi                      |
-| Kontak     | `kontak`     | Email, GitHub, LinkedIn, dan form kontak (nama, email, pesan)                          |
+| Menu       | `id`         | Isi                                                                                                     |
+| ---------- | ------------ | ------------------------------------------------------------------------------------------------------- |
+| Beranda    | `beranda`    | Nama, peran (tech lead full stack), satu kalimat dampak, tombol ke Showcase dan Kontak                  |
+| Stack      | `stack`      | Teknologi FE, BE, infrastruktur; dikelompokkan, ringkas, font mono                                      |
+| Showcase   | `showcase`   | Kartu fitur Michan (lihat bagian 5); tiap kartu menaut ke `/showcase/[slug]`                            |
+| Pengalaman | `pengalaman` | Jalur karier, skala tim, peran memimpin; subbagian Proyek Lain (di luar pekerjaan tetap) dan Pendidikan |
+| Kontak     | `kontak`     | Email, LinkedIn, dan form kontak (nama, email, pesan)                                                   |
 
 "Tentang" tidak jadi menu: digabung ke hero atau Pengalaman.
 
@@ -63,7 +63,7 @@ Entri `showcase.data.ts` (field sesuai `architecture.md` bagian 10, ditambah dua
 - `decisions[]`: keputusan arsitektur utama beserta alasannya
 - `teamScale`: ukuran tim dan peran Surya (teks pendek)
 
-Daftar fitur: Layanan Order, Top Up Koin dan Layanan, Livestreaming dan Mabar VIP, Gift dan Gift Gacha, Game Gacha, Run Witch Run, Web Admin.
+Daftar fitur: Layanan Order, Livestreaming dan Mabar VIP, Gift dan Gift Gacha, Game Gacha, Run Witch Run, Leveling VIP dan SVIP, Event Rutin, Leaderboard, Web Michan, Web Michan Topup.
 
 ### Form Kontak
 
@@ -129,7 +129,7 @@ Aturan konten dummy:
 - Berkas data berisi dummy diberi komentar `// DUMMY: ganti sebelum publikasi` di baris atas.
 - Tulis wajar tapi netral; jangan memakai nama pengguna, angka bisnis, atau klaim nyata Michan yang belum dikonfirmasi Surya.
 - Video dan poster dummy: path tetap mengikuti aturan R2 (`showcase/<slug>.mp4`, `.jpg`), tetapi berkasnya belum ada. `VideoPlayer` dan `ShowcaseCard` harus tampil benar tanpa media (placeholder poster, tanpa tombol putar yang rusak), dan tidak ada berkas besar di repo.
-- Daftar ganti-sebelum-publikasi: `profile.data.ts` (tautan kontak), `showcase.data.ts` (stack, masalah, video), tautan sosial, metadata beranda.
+- Daftar ganti-sebelum-publikasi: `showcase.data.ts` (stack, masalah, video), tautan sosial, metadata beranda.
 
 Masih terbuka:
 

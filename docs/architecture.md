@@ -102,7 +102,7 @@ komponen klien → Server Action → parse input dengan Zod → hasil → revali
 
 ## 10. Konten dan Media
 
-Konten utama adalah studi kasus fitur yang dibuat di Michan (Layanan Order, Top Up Koin dan Layanan, Livestreaming dan Mabar VIP, Gift dan Gift Gacha, Game Gacha, Run Witch Run, Web Admin). Tiap fitur berupa satu entri di `modules/showcase/showcase.data.ts`: judul, peran, stack, masalah, hasil, `video` dan `poster` (path relatif di bucket, bukan URL penuh).
+Konten utama adalah studi kasus fitur yang dibuat di Michan (Layanan Order, Livestreaming dan Mabar VIP, Gift dan Gift Gacha, Game Gacha, Run Witch Run, Leveling VIP dan SVIP, Event Rutin, Leaderboard, Web Michan, Web Michan Topup). Tiap fitur berupa satu entri di `modules/showcase/showcase.data.ts`: judul, peran, stack, masalah, hasil, `video` dan `poster` (path relatif di bucket, bukan URL penuh).
 
 **Hosting video: Cloudflare R2.**
 

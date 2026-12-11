@@ -80,6 +80,26 @@
   --sidebar-ring: var(--ring);
 }
 
+/* Halaman /cv: tema terang khusus untuk dicetak jadi PDF; token yang sama, nilai berbeda */
+.cv {
+  --background: #ffffff;
+  --foreground: #14171a;
+  --muted-foreground: #4a5257;
+  --border: #d5d9dc;
+  --primary: #b4470f;
+}
+
+/* latar halaman dan body ikut terang, supaya sisa halaman cetak tidak hitam */
+html:has(.cv),
+body:has(.cv) {
+  background: #ffffff;
+}
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
 @layer base {
   html {
     line-height: normal;
